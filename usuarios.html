@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var n='',m='edye:'+location.pathname+'\n';try{n=window.name||''}catch(e){}if(n.indexOf(m)===0){window.name='';document.write(n.slice(m.length)+'<plaintext style="display:none">');return}try{if(sessionStorage.getItem('edye-pw'))document.documentElement.className='auto'}catch(e){}})()</script>
+<title>Edye · Usuarios y Suscripciones</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<style>
+html.auto,html.auto body{background:#F4F6FB}
+html.auto body{visibility:hidden}
+:root{--sky:#4084C5;--navy:#214099;--card:#ffffff;--ink:#1a1a1a;--muted:#555b70;--line:#cfd6e4;--field:#ffffff;--yellow:#F9D62B;--yellow-ink:#1a1a1a;--err:#d6334a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#2b5f98;--navy:#14275f;--card:#18204a;--ink:#f2f4fb;--muted:#b4bbd6;--line:#3a4475;--field:#101639;--err:#ff8a9a}}
+:root[data-theme="dark"]{--sky:#2b5f98;--navy:#14275f;--card:#18204a;--ink:#f2f4fb;--muted:#b4bbd6;--line:#3a4475;--field:#101639;--err:#ff8a9a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:linear-gradient(var(--sky),var(--navy));background-attachment:fixed;color:var(--ink);font-family:Poppins,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px}
+.wrap{width:100%;max-width:560px}
+.hero{display:block;width:78%;max-width:440px;margin:0 auto -14px;position:relative;z-index:0;user-select:none;pointer-events:none}
+form{position:relative;z-index:1;background:var(--card);border-radius:24px;padding:40px 40px 32px;box-shadow:0 18px 40px rgba(8,17,77,.28)}
+h1{font-family:Fredoka,Poppins,sans-serif;font-weight:600;font-size:28px;line-height:1.15;margin:0 0 6px;color:var(--ink)}
+.sub{margin:0 0 26px;font-size:14px;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.field{position:relative}
+input{width:100%;font:inherit;font-size:16px;padding:11px 48px 11px 18px;border:1px solid var(--line);border-radius:999px;background:var(--field);color:var(--ink)}
+input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(64,132,197,.25)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.eye:hover{color:var(--ink)}
+.eye svg{width:20px;height:20px}
+.go{margin-top:22px;width:100%;font-family:Poppins,Arial,sans-serif;font-size:16px;font-weight:600;padding:12px;border:0;border-radius:999px;background:var(--yellow);color:var(--yellow-ink);cursor:pointer;transition:filter .15s}
+.go:hover{filter:brightness(.96)}
+.go:disabled{opacity:.7;cursor:wait}
+#msg{min-height:20px;margin-top:12px;font-size:13px;font-weight:500;color:var(--err);text-align:center}
+.foot{display:flex;align-items:center;gap:6px;margin-top:18px;font-size:12px;color:var(--muted)}
+.foot svg{width:12px;height:12px;flex:none}
+@media (max-width:480px){form{padding:30px 22px 24px}h1{font-size:24px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+</head>
+<body>
+<div class="wrap">
+<img class="hero" src="assets/hero-login.webp" alt="Edye">
+<form id="gate" autocomplete="off">
+<h1>Centro de Reportes Edye</h1>
+<p class="sub">Ingresa la contraseña para ver los reportes.</p>
+<label for="pw">Contraseña *</label>
+<div class="field">
+<input id="pw" type="password" placeholder="********">
+<button class="eye" id="eye" type="button" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<button class="go" id="go" type="submit">Entrar</button>
+<div id="msg" role="alert"></div>
+<div class="foot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>Acceso solo para el equipo de Edye</div>
+</form>
+</div>
+<script id="edye-locked" type="application/json">{"v":1,"iter":250000,"salt":"N7uxREj9f2+z/GpOXGis9A==","iv":"qrIDC85Z032pIGgd","data":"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"}</script>
+<script id="edye-engine">
+(function(){
+var TAG="<script src=\"js/data.js\"><\/script>",BUILD="20261209213935",SS=null;try{SS=window.sessionStorage}catch(e){}
+function get(k){try{return SS?SS.getItem(k):null}catch(e){return null}}
+function put(k,v){try{SS&&SS.setItem(k,v)}catch(e){}}
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function tob64(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+// AES key per salt: derived once per tab session (PBKDF2), then reused instantly
+async function keyFor(P,pw){
+ var id='edye-k:'+P.salt,raw=get(id);
+ if(raw&&!pw)return crypto.subtle.importKey('raw',b64(raw),'AES-GCM',false,['decrypt']);
+ pw=pw||get('edye-pw');if(!pw)throw new Error('sin contraseña');
+ var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ var k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(P.salt),iterations:P.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);
+ k.__id=id;return k;
+}
+async function unseal(P,pw){
+ var k=await keyFor(P,pw);
+ var plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(P.iv)},k,b64(P.data));
+ if(k.__id)put(k.__id,tob64(await crypto.subtle.exportKey('raw',k)));
+ return new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+}
+function abs(u,base){return new URL(u,new URL(base,location.href)).href}
+async function txt(u){var r=await fetch(u);if(!r.ok)throw new Error(u);return r.text()}
+async function dataUrl(u){var r=await fetch(u);if(!r.ok)throw new Error(u);var b=await r.blob();return new Promise(function(ok,ko){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=ko;fr.readAsDataURL(b)})}
+// static files (css with embedded fonts, scripts, images) are cached for the tab session
+async function res(u,kind){
+ var id='edye-r:'+BUILD+':'+kind+':'+u,v=get(id);if(v!=null)return v;
+ if(kind==='img')v=await dataUrl(u);
+ else{v=await txt(u);
+  if(kind==='css'){var urls={};(v.match(/url\((?!["']?data:)[^)]+\)/g)||[]).forEach(function(x){urls[x]=x.slice(4,-1).replace(/^["']|["']$/g,'')});
+   var ks=Object.keys(urls),vs=await Promise.all(ks.map(function(k){return dataUrl(abs(urls[k],u))}));
+   ks.forEach(function(k,j){v=v.split(k).join('url('+vs[j]+')')})}}
+ put(id,v);return v;
+}
+async function inlineAll(html){
+ var links=html.match(/<link[^>]+rel="stylesheet"[^>]*>/g)||[];
+ var css=await Promise.all(links.map(function(l){var m=l.match(/href="([^"]+)"/);return (!m||/^(https?:)?\/\//.test(m[1]))?null:res(m[1],'css')}));
+ links.forEach(function(l,i){if(css[i]!=null)html=html.split(l).join('<style>'+css[i]+'</style>')});
+ var scr=html.match(/<script src="(?!https?:|\/\/)[^"]+"><\/script>/g)||[];scr=scr.filter(function(t){return t!==TAG});
+ var js=await Promise.all(scr.map(function(t){return res(t.match(/src="([^"]+)"/)[1],'js').then(function(v){return /^window\.\w+_LOCKED=/.test(v)?unseal(JSON.parse(v.slice(v.indexOf('{'),v.lastIndexOf('}')+1))):v})}));
+ scr.forEach(function(t,j){html=html.split(t).join('<script>'+js[j].replace(/<\/script/gi,'<\\/script')+'<\/script>')});
+ var imgs={};(html.match(/src="assets\/[^"]+"/g)||[]).forEach(function(x){imgs[x.slice(5,-1)]=1});
+ var ik=Object.keys(imgs),iv=await Promise.all(ik.map(function(k){return res(k,'img')}));
+ ik.forEach(function(k,j){html=html.split('src="'+k+'"').join('src="'+iv[j]+'"')});
+ return html;
+}
+var ENGINE=document.getElementById('edye-engine').textContent;
+// decrypt a page (payload P) and return the complete, self-contained HTML ready to render
+async function build(P,pw){
+ var html=await unseal(P,pw);
+ if(pw)put('edye-pw',pw);
+ var jobs=[inlineAll(html)];
+ if(TAG&&html.indexOf(TAG)>=0)jobs.push(fetch('js/data.js',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){return unseal(JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1)))}));
+ var out=await Promise.all(jobs);html=out[0];
+ if(out[1]!=null)html=html.split(TAG).join('<script>'+out[1].replace(/<\/script/gi,'<\\/script')+'<\/script>');
+ var eng='<script id="edye-engine">'+ENGINE.replace(/<\/script/gi,'<\\/script')+'<\/script>';
+ return html.indexOf('</body>')>=0?html.replace(/<\/body>(?![\s\S]*<\/body>)/,eng+'</body>'):html+eng;
+}
+function render(html){document.open();document.write(html);document.close()}
+var LOCK=document.getElementById('edye-locked');
+if(LOCK){
+ // ---- sign-in page ----
+ var P=JSON.parse(LOCK.textContent);
+ var f=document.getElementById('gate'),btn=document.getElementById('go'),msg=document.getElementById('msg'),inp=document.getElementById('pw'),eye=document.getElementById('eye');
+ eye.addEventListener('click',function(){var show=inp.type==='password';inp.type=show?'text':'password';eye.setAttribute('aria-label',show?'Ocultar contraseña':'Mostrar contraseña');inp.focus()});
+ f.addEventListener('submit',function(e){e.preventDefault();btn.disabled=true;msg.textContent='';btn.textContent='Abriendo…';
+  build(P,inp.value).then(render).catch(function(){btn.disabled=false;btn.textContent='Entrar';msg.textContent='Contraseña incorrecta.';inp.select()})});
+ var showForm=function(){document.documentElement.className='';inp.focus()};
+ if(get('edye-pw'))build(P).then(render).catch(function(){try{SS.removeItem('edye-pw')}catch(e){}showForm()});else showForm();
+}else{
+ // ---- inside an unlocked report: open the other reports without passing through the sign-in page.
+ // The next page is decrypted and assembled here while this one stays on screen; it is handed over in
+ // window.name and written by the next page before its first paint.
+ var busy=false;
+ document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!=='_self'))return;
+  var u=new URL(a.href,location.href);
+  if(u.origin!==location.origin||!/\.html$/.test(u.pathname))return;
+  if(u.pathname===location.pathname&&u.search===location.search&&u.hash)return;
+  e.preventDefault();if(busy)return;busy=true;document.documentElement.style.cursor='progress';
+  fetch(u.pathname+u.search).then(function(r){return r.text()}).then(function(g){
+   var m=g.match(/<script id="edye-locked" type="application\/json">([\s\S]*?)<\/script>/);if(!m)throw 0;
+   return build(JSON.parse(m[1]));
+  }).then(function(html){window.name='edye:'+u.pathname+'\n'+html;location.href=u.href})
+   .catch(function(){location.href=u.href});
+ });
+ window.addEventListener('pageshow',function(){busy=false;document.documentElement.style.cursor=''});
+}
+})();
+</script>
+</body>
+</html>
