@@ -198,3 +198,14 @@ table.t tr.trow td{background:var(--bg);font-weight:600;color:var(--navy);border
 .note .tag.rev{background:#FFF1B0;color:#6B5300}
 .kpi .s .plain{display:block;margin-top:4px;font-size:12px;line-height:1.35;opacity:.9}
 .tapnote{font-size:12px;color:var(--muted)}
+
+/* celular: controles segmentados en varias líneas y aviso de tablas deslizables */
+.shint{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:12px;font-weight:600;color:var(--blue);margin:0 2px 6px}
+.shint b{animation:shint 1.2s ease-in-out infinite}
+.shint.end{opacity:.35}.shint.end b{animation:none}
+@keyframes shint{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (min-width:701px){.shint{display:none!important}}
+@media (max-width:700px){
+  .seg{height:auto!important;flex-wrap:wrap}
+  .seg button{flex:1 1 auto;padding:8px 10px;min-height:34px}
+}

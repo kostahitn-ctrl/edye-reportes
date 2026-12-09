@@ -118,6 +118,17 @@ function deepLink(){
   const go=n=>{const el=document.getElementById(h);if(el){el.scrollIntoView({block:'start'});const l=document.querySelector('nav a[href="#'+h+'"]');if(l)document.querySelectorAll('nav a[href^="#"]').forEach(x=>x.classList.toggle('on',x===l))}else if(n<10)setTimeout(()=>go(n+1),300)};
   setTimeout(()=>go(0),350);
 }
+function scrollHints(){
+  /* tablas anchas en celular: aviso "Desliza" que se oculta al llegar al final */
+  document.querySelectorAll('.heat,#tb,.card,.tw,.tblwrap').forEach(b=>{
+    const cs=getComputedStyle(b);if(!/auto|scroll/.test(cs.overflowX))return;
+    const need=b.scrollWidth>b.clientWidth+4;let h=b.previousElementSibling;
+    if(!(h&&h.classList.contains('shint'))){if(!need)return;h=document.createElement('div');h.className='shint';h.innerHTML='<span>Desliza para ver más</span> <b>→</b>';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',()=>h.classList.toggle('end',b.scrollLeft+b.clientWidth>=b.scrollWidth-6),{passive:true})}
+    h.style.display=need?'':'none';
+  });
+}
+setTimeout(scrollHints,1200);addEventListener('resize',()=>setTimeout(scrollHints,200));document.addEventListener('click',()=>setTimeout(scrollHints,350));
 function initNav(){
   const nav=$('nav');setTimeout(deepLink,0);if(!nav)return;let lock=0;
   /* celular: el menú se vuelve un desplegable con la sección actual */
@@ -232,7 +243,7 @@ function chart(host,o){
   const step=Math.max(1,Math.ceil(n/Math.floor(iw/86)));
   for(let i=0;i<n;i+=step){const tx=el('text',{x:X(i),y:H-10,'text-anchor':'middle'},svg);tx.textContent=o.labels[i]}
   // events (líneas verticales)
-  (o.events||[]).forEach(ev=>{const i=o.keys?o.keys.findIndex(k=>k>=ev.key):-1;if(i<0)return;const x=X(i)-bw/2;el('line',{x1:x,x2:x,y1:m.t,y2:m.t+ih,stroke:'#F37780','stroke-width':1.5,'stroke-dasharray':'4 4'},svg);const tx=el('text',{x:x+6,y:m.t+12,'font-size':11},svg);tx.style.fill='#C33A45';tx.textContent=ev.label});
+  (o.events||[]).forEach(ev=>{const i=o.keys?o.keys.findIndex(k=>k>=ev.key):-1;if(i<0)return;const x=X(i)-bw/2;el('line',{x1:x,x2:x,y1:m.t,y2:m.t+ih,stroke:'#F37780','stroke-width':1.5,'stroke-dasharray':'4 4'},svg);const tx=el('text',{x:x+6,y:m.t+12,'font-size':11},svg);tx.style.fill='#C33A45';tx.setAttribute('paint-order','stroke');tx.setAttribute('stroke','#fff');tx.setAttribute('stroke-width','4');tx.setAttribute('stroke-linejoin','round');tx.textContent=ev.label;try{if(x+6+tx.getBBox().width>W-m.r){const d=(ev.label.match(/\d\d\/\d\d\/\d{4}/)||[''])[0];tx.textContent=(d?'Llegada '+d:ev.label);if(x+6+tx.getBBox().width>W-m.r&&x-6-tx.getBBox().width>m.l){tx.setAttribute('x',x-6);tx.setAttribute('text-anchor','end')}}}catch(e){}});
   // bars
   if(bars.length){const gap=Math.min(6,bw*0.25);const w=o.stacked?bw-gap:(bw-gap)/bars.length;
     for(let i=0;i<n;i++){let p=0,q=0;bars.forEach((s,j)=>{const v=s.values[i];if(v==null||v===0)return;let ya,yb;
